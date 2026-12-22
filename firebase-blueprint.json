@@ -1,0 +1,142 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated customer profile metadata stored strictly for the owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User display name from Google Sign-In."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional profile photo URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Bakery Pickup Booking",
+      "description": "A customer pickup time-slot reservation or enquiry at Bengaluru Local Bakery.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the booking owner."
+        },
+        "confirmationCode": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^BLB-[A-Z0-9]{6}$",
+          "description": "Human-readable pickup confirmation reference code."
+        },
+        "serviceId": {
+          "type": "string",
+          "enum": ["takeaway-pickup", "bulk-snacks", "party-cake-enquiry", "daily-bread-hold"],
+          "description": "Identifier of the selected bakery service."
+        },
+        "serviceTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display label of the selected bakery service."
+        },
+        "pickupDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Requested pickup date in YYYY-MM-DD format."
+        },
+        "timeSlot": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "description": "Selected open pickup time slot (listed hours end at 8:30 PM)."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Name of the customer picking up the order."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]{7,20}$",
+          "description": "Contact phone number for pickup coordination."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional bakery items or enquiry notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled"],
+          "description": "Current booking lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the booking was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the booking was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "confirmationCode",
+        "serviceId",
+        "serviceTitle",
+        "pickupDate",
+        "timeSlot",
+        "customerName",
+        "phone",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only customer profile document keyed by Firebase Auth UID."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer pickup reservations and enquiries, strictly readable and mutable only by the owning user."
+    }
+  }
+}

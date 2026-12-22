@@ -1,0 +1,6 @@
+{
+  "name": "Bengaluru Local Bakery",
+  "description": "Freshly baked vegetarian bakery treats, cream buns, crispy samosas, bread, puffs, biscuits, and pickup slot booking in Varthur, Bengaluru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
